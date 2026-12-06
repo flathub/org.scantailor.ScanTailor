@@ -1,6 +1,6 @@
 app-id: org.scantailor.ScanTailor
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: "25.08"
 sdk: org.freedesktop.Sdk
 command: scantailor
 finish-args:
@@ -16,17 +16,17 @@ cleanup:
   - /share/doc
   - /share/man
 modules:
-  - qt4/qt4-4.8.7-minimal.json
+  - qt4/qt4-4.8.7-minimal.yaml
 
   - name: boost
-    sources:
-      - type: archive
-        url: https://archives.boost.io/release/1.68.0/source/boost_1_68_0.tar.bz2
-        sha256: 7f6130bc3cf65f56a618888ce9d5ea704fa10b462be126ad053e80e553d6d8b7
     buildsystem: simple
     build-commands:
       - ./bootstrap.sh --prefix=/app --with-libraries=test,system,signals
       - ./b2 -j "${FLATPAK_BUILDER_N_JOBS}" install
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.68.0/source/boost_1_68_0.tar.bz2
+        sha256: 7f6130bc3cf65f56a618888ce9d5ea704fa10b462be126ad053e80e553d6d8b7
 
   - name: scantailor
     buildsystem: cmake-ninja
@@ -51,4 +51,3 @@ modules:
         path: org.scantailor.ScanTailor.xml
       - type: patch
         path: scantailor-square-appicon.patch
-
